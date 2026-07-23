@@ -1,0 +1,26 @@
+services:
+  web:
+    build:
+      dockerfile: Dockerfile.dev
+      context: .
+    ports:
+      - 3000:3000
+    command: npm run start
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          initial_sync: true
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+  # tests:
+  #   build:
+  #     dockerfile: Dockerfile.dev
+  #     context: .
+  #   volumes:
+  #     - /app/node_modules
+  #     - .:/app
+  #   command: npm run test
