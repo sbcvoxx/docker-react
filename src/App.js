@@ -7,7 +7,7 @@ function App() {
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
-          I was changed, again!!! and again!!!
+          Hello from Elastic Beanstalk!
         </p>
         <a
           className="App-link"
